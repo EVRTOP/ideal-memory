@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse | 生命签到</title>
+    <meta name="description" content="一款款为独居人士设计的安全签到工具。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Settings Trigger -->
+        <button id="settings-btn" class="icon-btn" aria-label="设置">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+                </path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </button>
+
+        <!-- Main Status Display -->
+        <main class="dashboard">
+            <div class="status-indicator safe" id="status-indicator">
+                <span class="status-text">系统运行中</span>
+            </div>
+
+            <div class="timer-container">
+                <svg class="progress-ring" width="280" height="280">
+                    <circle class="progress-ring__circle-bg" stroke="currentColor" stroke-width="8" fill="transparent"
+                        r="120" cx="140" cy="140" />
+                    <circle class="progress-ring__circle" id="progress-ring" stroke="currentColor" stroke-width="8"
+                        fill="transparent" r="120" cx="140" cy="140" />
+                </svg>
+                <div class="timer-display">
+                    <span id="time-remaining">36:00:00</span>
+                    <span class="timer-label">距离报警</span>
+                </div>
+            </div>
+
+            <button id="check-in-btn" class="check-in-btn">
+                <span class="pulse-effect"></span>
+                我还在
+            </button>
+            <p class="last-check" id="last-check-text">上次签到: 从未</p>
+        </main>
+    </div>
+
+    <!-- Alert Overlay (Hidden by default) -->
+    <div id="alert-overlay" class="alert-overlay hidden">
+        <div class="alert-content">
+            <div class="alert-icon">⚠️</div>
+            <h1>紧急报警已触发</h1>
+            <p>我们已模拟发送邮件给:</p>
+            <p id="alert-contact-email" class="highlight-text">loading...</p>
+            <button id="reset-alert-btn" class="secondary-btn">我很安全 (重置)</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>设置</h2>
+                <button id="close-settings" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="contact-name">紧急联系人姓名</label>
+                    <input type="text" id="contact-name" placeholder="例如：妈妈" value="妈妈">
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">紧急联系人邮箱</label>
+                    <input type="email" id="contact-email" placeholder="email@example.com" value="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="check-in-freq">签到频率</label>
+                    <select id="check-in-freq">
+                        <option value="12">每 12 小时</option>
+                        <option value="24">每 24 小时</option>
+                        <option value="36" selected>每 36 小时</option>
+                        <option value="48">每 48 小时</option>
+                        <option value="72">每 72 小时</option>
+                    </select>
+                </div>
+
+                <!-- Test Email Section -->
+                <div class="form-group" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #eee;">
+                    <label>测试邮件服务</label>
+                    <button id="test-email-btn" class="secondary-btn" style="width: 100%; font-size: 0.9rem;">
+                        发送测试邮件
+                    </button>
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">* 保存设置后，点击此按钮测试配置是否正确</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings" class="primary-btn">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
